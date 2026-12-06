@@ -9,3 +9,38 @@ data/processed/features_*.parquet
 .venv/
 data/legal/_raw/
 results/_*.log
+
+# dependencies and virtual environments
+node_modules/
+venv/
+.venv/
+env/
+
+# python caches and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+
+# generated data (large, rebuilt by scripts/)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.parquet
+!data/processed/mirror.parquet
+!data/processed/trend_alerts.parquet
+*.parquet.tmp
+
+# build output and logs
+build/
+dist/
+*.egg-info/
+*.log
+.DS_Store
+Thumbs.db

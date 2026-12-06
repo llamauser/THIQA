@@ -1,3 +1,16 @@
+# MIRSAD (THIQA): AI copilot for customs targeting
+
+**English summary** (the full documentation below is in French)
+
+- **What it is:** a prototype built for the Tunisian national hackathon on AI and public finance (26 September 2026). It helps customs officers decide which import declarations to inspect, why, and how much revenue is at stake.
+- **How it ranks declarations:** each declaration gets a calibrated fraud probability (LightGBM) multiplied by the expected recovered revenue if it is fraud. Under a fixed inspection budget, the top declarations go to the Red lane, the next to Orange, the rest to Green. SHAP explains each score, and an optional exploration share is reserved to discover new fraud schemes.
+- **How it is evaluated:** a weekly simulation with selective labels, where the model only learns from declarations that were actually inspected in the past, and an injected fraud scheme appears mid-simulation. Results are reported against a random baseline and a rules baseline at equal budget, over 10 seeds. The rules baseline is strong, so the gains are mixed, not uniform (see the French "Resultats" and "Limites" sections).
+- **LLM investigator:** for each Red case an LLM agent gathers evidence with tools and writes a case file. A validator rejects any evidence id, number or legal quote that is not in the tool outputs, and any change of inspection lane. The LLM never decides the lane. Fallback chain: OpenAI API, then a local Qwen3 8B model via Ollama, then a deterministic template.
+- **Tests:** a pytest suite (23 test functions in `tests/`: adapter, agent and validator, cycle, simulation). Run `python -m pytest -q tests` after installing `requirements.txt`.
+- **Honest status:** **prototype on synthetic data** (BACUDA dataset) with an injected fraud scenario. No result concerns real declarations, the currency is unknown, and the HS-classification test set was built by the team (optimistic). Large generated data files are not tracked: regenerate them with the scripts in `scripts/` (see "Lancer le projet").
+
+---
+
 # MIRSAD مرصاد : copilote IA de ciblage douanier
 
 > Hackathon National IA & Finances Publiques (Ministère des Finances, END, ENF, Esprit), 26 septembre 2026.
